@@ -1,3 +1,5 @@
+[掘金地址](https://juejin.im/post/5b7eda81518825430f3000e6)
+
 # Quick Start
 ----
 
@@ -81,6 +83,7 @@
 
 ### 2.3.效果图
 
+![](https://user-gold-cdn.xitu.io/2018/8/24/165678db31878f08?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
 ---
 
@@ -166,100 +169,48 @@
 #### 3.2.1 添加依赖
 
     <parent>
-
      <groupId>org.springframework.boot</groupId>
-
      <artifactId>spring-boot-starter-parent</artifactId>
-
      <version>2.0.3.RELEASE</version>
-
      <relativePath/> <!-- lookup parent from repository -->
-
     </parent>
-
-    
-
     <dependencies>
-
      <dependency>
-
       <groupId>org.springframework.cloud</groupId>
-
       <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
-
      </dependency>
-
      <!-- @Start Spring boot Admin -->
-
      <dependency>
-
       <groupId>de.codecentric</groupId>
-
       <artifactId>spring-boot-admin-starter-server</artifactId>
-
       <version>2.0.2</version>
-
      </dependency>
-
      <dependency>
-
       <groupId>org.springframework.boot</groupId>
-
       <artifactId>spring-boot-starter-web</artifactId>
-
      </dependency>
-
     </dependencies>
-
-    
-
     <dependencyManagement>
-
      <dependencies>
-
       <dependency>
-
        <groupId>org.springframework.cloud</groupId>
-
        <artifactId>spring-cloud-dependencies</artifactId>
-
        <version>Finchley.RELEASE</version>
-
        <type>pom</type>
-
        <scope>import</scope>
-
       </dependency>
-
      </dependencies>
-
     </dependencyManagement>
-
-    
-
-    
-
     <repositories>
-
      <repository>
-
       <id>spring-milestones</id>
-
       <name>Spring Milestones</name>
-
       <url>https://repo.spring.io/libs-milestone</url>
-
       <snapshots>
-
        <enabled>false</enabled>
-
       </snapshots>
-
      </repository>
-
     </repositories>
-
-
 
 #### 3.2.2 配置文件 application.yml
 
@@ -392,6 +343,6 @@
     }
     
 ### 3.4 效果图
-
+![](https://user-gold-cdn.xitu.io/2018/8/24/165678d62a60c188?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
 **[GitHub地址](https://github.com/liwenzlw/example-springbootadmin.git)**
