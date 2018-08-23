@@ -1,18 +1,18 @@
-#Quick Start
+# Quick Start
 ----
 
-##1. Spring Boot Admin是干什么的？
+## 1. Spring Boot Admin是干什么的？
 
 用来监控Spring Boot项目，可以通过Spring Boot Admin Client（via Http） 或者 使用Spring Cloud(例如：eureka，Consul)将项目注册到Spring Boot Admin进行管理
 
 ---
 
 
-##2. 通过Spring Boot Admin Client注册client application
+## 2. 通过Spring Boot Admin Client注册client application
 
-###2.1 Spring Boot Admin Server应用程序
+### 2.1 Spring Boot Admin Server应用程序
 
-####2.1.1 依赖：pom.xml
+#### 2.1.1 依赖：pom.xml
 
     <dependencies>
         <!-- @Start Spring boot Admin -->
@@ -28,7 +28,7 @@
         <!-- @End Spring boot Admin -->
     </dependencies>
 
-####2.1.2 在启动类上添加`@EnableAdminServer`注解
+#### 2.1.2 在启动类上添加`@EnableAdminServer`注解
 
     @SpringBootApplication
     @EnableAdminServer
@@ -38,9 +38,9 @@
         }
     }
 
-###2.2 client application
+### 2.2 client application
 
-####2.2.1. 依赖：pom.xml
+#### 2.2.1. 依赖：pom.xml
 
     <dependencies>
         <dependency>
@@ -60,7 +60,7 @@
         </dependency>
     </dependencies>
 
-####2.2.2 在SBA Client配置文件中添加Spring Boot Admin Server的服务器地址：application.yml
+#### 2.2.2 在SBA Client配置文件中添加Spring Boot Admin Server的服务器地址：application.yml
 
     #Spring Boot Admin Server的地址
     spring.boot.admin.client.url: "http://localhost:8080"
@@ -68,7 +68,7 @@
     management.endpoints.web.exposure.include: "*"
     spring.application.name: client1
 
-####2.2.3 使actuator endpoints 可以访问
+#### 2.2.3 使actuator endpoints 可以访问
 
     @Configuration
     public static class SecurityPermitAllConfig extends WebSecurityConfigurerAdapter {
@@ -79,16 +79,16 @@
         }
     }
 
-###2.3.效果图
+### 2.3.效果图
 
 
 ---
 
-##3. 通过Spring Cloud Eureka 注册client application
+## 3. 通过Spring Cloud Eureka 注册client application
 
-###3.1 Eureka Server
+### 3.1 Eureka Server
 
-####3.1.1 依赖：pom.xml
+#### 3.1.1 依赖：pom.xml
 
     <parent>
      <groupId>org.springframework.boot</groupId>
@@ -141,7 +141,7 @@
      </plugins>
     </build>
     
-####3.1.2 配置文件：application.properties
+#### 3.1.2 配置文件：application.properties
 
     server.port=8761
     
@@ -151,7 +151,7 @@
     logging.level.com.netflix.eureka=OFF
     logging.level.com.netflix.discovery=OFF
 
-####3.1.3 启动类
+#### 3.1.3 启动类
 
     @EnableEurekaServer
     @SpringBootApplication
@@ -161,9 +161,9 @@
         }
     }
 
-###3.2 Spring Boot Admin Server 
+### 3.2 Spring Boot Admin Server 
 
-####3.2.1 添加依赖
+#### 3.2.1 添加依赖
 
     <parent>
 
@@ -261,7 +261,7 @@
 
 
 
-####3.2.2 配置文件 application.yml
+#### 3.2.2 配置文件 application.yml
 
     server:
       port: 8080
@@ -278,7 +278,7 @@
         serviceUrl:
           defaultZone: ${EUREKA_SERVICE_URL:http://localhost:8761}/eureka/
 
-####3.2.3 启动类
+#### 3.2.3 启动类
 
     @SpringBootApplication
     @EnableAdminServer
@@ -289,9 +289,9 @@
         }
     }
 
-###3.3 Spring Boot Admin Client
+### 3.3 Spring Boot Admin Client
 
-####3.3.1 添加依赖，pom.xml
+#### 3.3.1 添加依赖，pom.xml
 
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -347,7 +347,7 @@
         </repository>
     </repositories>
 
-####3.3.2 修改配置application.xml
+#### 3.3.2 修改配置application.xml
 
     server.port: 9090
     spring.application.name: spring-boot-admin-client
@@ -371,7 +371,7 @@
                 show-details: ALWAYS
 
 
-####3.3.3 启动类
+#### 3.3.3 启动类
 
     @SpringBootApplication
     @EnableDiscoveryClient
@@ -391,8 +391,7 @@
         }
     }
     
-###3.4 效果图
+### 3.4 效果图
 
 
 **[GitHub地址](https://github.com/liwenzlw/example-springbootadmin.git)**
-
